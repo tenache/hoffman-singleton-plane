@@ -11,9 +11,9 @@ The definitions are the same, word for word, as in `Challenge.lean`.
 
 @[expose] public section
 
-namespace HoffmanSingletonPlane
+namespace MoorePlane
 
-/-- Robertson's description of the Hoffman–Singleton graph. The vertices `0, …, 24` are five
+/-- Robertson's pentagon–pentagram description of the Hoffman–Singleton graph. The vertices `0, …, 24` are five
 pentagons `P₀, …, P₄` and `25, …, 49` are five pentagrams `Q₀, …, Q₄`, with five vertices each, in
 order. Vertex `j` of a pentagon is joined to `j ± 1`, vertex `j` of a pentagram to `j ± 2`, and
 vertex `j` of `P_a` to vertex `a * b + j` of `Q_b`. All of this is modulo 5. -/
@@ -27,11 +27,11 @@ def adj (u v : Fin 50) : Bool :=
     else a / 5 == b / 5 && ((a + 2) % 5 == b % 5 || (b + 2) % 5 == a % 5)
 
 /-- The Hoffman–Singleton graph, on the vertices `0, …, 49`. -/
-def graph : SimpleGraph (Fin 50) where
+def hoffmanSingleton : SimpleGraph (Fin 50) where
   Adj u v := adj u v = true
   symm := ⟨by decide +kernel⟩
   loopless := ⟨by decide +kernel⟩
 
-instance : DecidableRel graph.Adj := fun u v => decEq (adj u v) true
+instance : DecidableRel hoffmanSingleton.Adj := fun u v => decEq (adj u v) true
 
-end HoffmanSingletonPlane
+end MoorePlane

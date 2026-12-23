@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "hoffman_singleton_plane",
+ "name": "moore_plane",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

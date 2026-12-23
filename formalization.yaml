@@ -1,123 +1,197 @@
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "The Hoffman–Singleton configuration is not realizable over any field"
-  description: >-
-    The neighbourhood geometry of the Hoffman–Singleton graph is a symmetric configuration of 50
-    points and 50 lines, with 7 points on every line. We prove that it has no realization in the
-    projective plane PG(2, K) for any field K: there are no 50 different points p(v) and 50
-    different lines l(v) such that p(u) lies on l(v) whenever u and v are adjacent. Extra
-    incidences are allowed. As a corollary, the Hoffman–Singleton graph is not a subgraph of any
-    polarity graph of PG(2, K). We also prove that the graph used in the statement is strongly
-    regular with parameters (50, 7, 0, 1). For the other two known Moore graphs of diameter 2, the
-    5-cycle and the Petersen graph, the same construction gives the pentagon and the Desargues
-    configuration. We do not know whether the result is new.
+  name: Moore graphs of diameter 2 and Desarguesian planes
+  description: 'The neighbourhood geometry of a Moore graph of diameter 2 has the vertices as points and
+    the neighbourhoods as lines. We prove that it has no realization in a projective plane PG(2, K) over
+    any division ring K when the graph is the Hoffman–Singleton graph, or any Moore graph of diameter
+    2 and degree at least 10. That includes a graph of degree 57, whose existence is an open problem.
+    Precisely: there are no different points p(v) and different lines l(v) such that p(u) lies on l(v)
+    whenever u and v are adjacent. Extra incidences are allowed. A general form covers infinite graphs
+    of the same kind, so the result has content even if there is no graph of degree 57. As corollaries,
+    these graphs are not subgraphs of any polarity graph of PG(2, K). We also prove that the graph used
+    in the statements for degree 7 is strongly regular with parameters (50, 7, 0, 1). The two smaller
+    Moore graphs of diameter 2 give the pentagon and the Desargues configuration, which are realizable.
+    For fields of characteristic 0 it was essentially known, from bounds on complex line configurations.
+    For the rest we found no earlier statement, but novelty has not been established.'
   authors:
-    - "Thomas Hibbard"
-  license: "Apache-2.0"
+  - Thomas Hibbard
+  license: Apache-2.0
   responsible_maintainers:
-    - "Thomas Hibbard"
-
+  - Thomas Hibbard
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["51A45", "51E30", "05B25", "05E30"]
-
+  arxiv:
+  - math.CO
+  msc2020:
+  - 51A45
+  - 51E30
+  - 05B25
+  - 05E30
 sources:
-  - title: "The Hoffman–Singleton configuration is not realizable in PG(2, K) for any field K"
-    type: original-proof
-    relationship: other
-    note: >-
-      First presented here, as far as we know. The literature search was limited and is described
-      in README.md; novelty has not been established.
-  - title: "Isometric point-circle configurations on surfaces from uniform maps"
-    authors: ["Milagros Izquierdo", "Klara Stokes"]
-    id: "arXiv:1503.08711"
-    type: paper
-    relationship: background
-    note: "Describes the neighbourhood geometries of the three known Moore graphs of diameter 2."
-    author_endorsement: not-contacted
-  - title: "On a graph of Hoffman and Singleton"
-    authors: ["C. T. Benson", "N. E. Losey"]
-    id: "doi:10.1016/0095-8956(71)90015-3"
-    type: paper
-    relationship: background
-    note: >-
-      Embeds the graph in PG(2, 25) in a different sense: vertices are sets of 35 polar triangles,
-      not points.
-    author_endorsement: not-contacted
-  - title: "Orthogonal polarity graphs and Sidon sets"
-    authors: ["Michael Tait", "Craig Timmons"]
-    id: "arXiv:1403.4489"
-    type: paper
-    relationship: background
-    note: "Contains the corresponding positive result for the Petersen graph."
-    author_endorsement: not-contacted
-  - title: "A solution to the Erdős-Evans-Welsh problem"
-    authors: ["G. Conant", "J. Freitag", "D. Mubayi", "C. Terry"]
-    id: "arXiv:2612.09330"
-    type: paper
-    relationship: background
-    note: >-
-      Preprint. Proves that every finite partial plane embeds in a finite projective plane, so this
-      configuration would embed in a non-Desarguesian one.
-    author_endorsement: not-contacted
-  - title: "On Moore graphs with diameters 2 and 3"
-    authors: ["A. J. Hoffman", "R. R. Singleton"]
-    location: "IBM J. Res. Develop. 4 (1960), 497–504"
-    type: paper
-    relationship: background
-    note: "The graph and its uniqueness. The uniqueness is neither used nor proved here."
-    author_endorsement: n/a
-
-related_formalizations: []
-
+- title: Moore graphs of diameter 2 and degree at least 7 are not realizable in Desarguesian planes
+  type: original-proof
+  relationship: other
+  note: The general statement is first presented here, as far as we know. Fields of characteristic 0 were
+    essentially covered by Aceto, McCoy and Park. The literature search was limited and is described in
+    README.md; novelty has not been established.
+- title: Smooth Realizations of Line Configurations
+  authors:
+  - Paolo Aceto
+  - Duncan McCoy
+  - JungHwan Park
+  type: paper
+  relationship: background
+  note: Proposition A.1 gives a bound for complex configurations that implies the case of fields of characteristic
+    0, for exactly k points on each line. The proofs are unrelated.
+  author_endorsement: not-contacted
+  id: arXiv:2607.09439
+- title: An alternative way to generalise the pentagon
+  authors:
+  - Simeon Ball
+  - John Bamberg
+  - Alice Devillers
+  - Klara Stokes
+  type: paper
+  relationship: background
+  note: Introduces pentagonal geometries and leaves their embeddability in projective spaces aside.
+  author_endorsement: not-contacted
+  id: doi:10.1002/jcd.21325
+- title: Orthogonal polarity graphs and Sidon sets
+  authors:
+  - Michael Tait
+  - Craig Timmons
+  type: paper
+  relationship: background
+  note: Contains the corresponding positive result for the Petersen graph.
+  author_endorsement: not-contacted
+  id: arXiv:1403.4489
+- title: On a graph of Hoffman and Singleton
+  authors:
+  - C. T. Benson
+  - N. E. Losey
+  type: paper
+  relationship: background
+  note: 'Embeds the graph in PG(2, 25) in a different sense: its vertices are not points of the plane.'
+  author_endorsement: not-contacted
+  id: doi:10.1016/0095-8956(71)90015-3
+- title: A solution to the Erdős-Evans-Welsh problem
+  authors:
+  - G. Conant
+  - J. Freitag
+  - D. Mubayi
+  - C. Terry
+  type: paper
+  relationship: background
+  note: Preprint. Proves that every finite partial plane embeds in a finite projective plane, so these
+    geometries would embed in a non-Desarguesian one.
+  author_endorsement: not-contacted
+  id: arXiv:2612.09330
+- title: On Moore graphs with diameters 2 and 3
+  authors:
+  - A. J. Hoffman
+  - R. R. Singleton
+  type: paper
+  relationship: background
+  note: The possible degrees and the uniqueness of the graphs of degree 2, 3 and 7. Neither used nor proved
+    here.
+  author_endorsement: n/a
+  location: IBM J. Res. Develop. 4 (1960), 497–504
+- title: Existence of a Moore graph of degree 57 is still open
+  authors:
+  - Vance Faber
+  - Jonathan Keegan
+  type: paper
+  relationship: background
+  note: Status of the degree 57 problem.
+  author_endorsement: not-contacted
+  id: arXiv:2210.09577
+- title: Classifying copolar spaces and graphs
+  authors:
+  - J. I. Hall
+  type: paper
+  relationship: background
+  note: The geometries here are copolar spaces.
+  author_endorsement: not-contacted
+  id: doi:10.1093/qmath/33.4.421
+- title: Geometries with dual affine planes and symplectic quadrics
+  authors:
+  - C. Lefèvre-Percsy
+  type: paper
+  relationship: background
+  note: Full embeddings of copolar spaces. Only the abstract was read. Embeddings here need not be full.
+  author_endorsement: not-contacted
+  id: doi:10.1016/0024-3795(82)90136-7
+- title: Copolar spaces fully embedded in projective spaces
+  authors:
+  - C. Lefèvre-Percsy
+  type: paper
+  relationship: background
+  note: Full embeddings of copolar spaces. The full text was not read. Embeddings here need not be full.
+  author_endorsement: not-contacted
+  id: doi:10.1016/S0304-0208(08)73333-4
+related_formalizations:
+- id: https://github.com/TauCetiProject/TauCeti
+  relationship: independent
+  note: Also proves that the Hoffman–Singleton graph is strongly regular with parameters (50, 7, 0, 1),
+    as hoffmanSingleton_isSRGWith does here. Not used.
+- id: https://github.com/jtraverso/moore-graphs-hoffman-singleton
+  relationship: independent
+  note: Formalizes the Hoffman–Singleton theorem on the possible degrees, which is only quoted here. Not
+    used.
 status:
-  scope: >-
-    The three theorems of Challenge.lean are fully proved, for every field. Not covered: planes
-    that do not come from a field, and the uniqueness of the (50, 7, 0, 1) strongly regular graph.
+  scope: 'The six theorems of Challenge.lean are fully proved, for every division ring. Not covered: non-Desarguesian
+    planes, the degrees 4, 5, 6, 8 and 9 (excluded by the theorem of Hoffman and Singleton, which is not
+    proved here), and the uniqueness of the Hoffman–Singleton graph.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
-
 automation:
   methods:
-    - method: agent
-      models: ["Claude Opus 5.6"]
-      framework: "Claude Code"
-      tool_setup: >-
-        The agent found the proof, wrote the Lean code and wrote the texts. It used Singular and
-        Python to search for the proof and for the polynomial identities, which Lean then checks.
-      cost:
-        wall_time: "within one day"
-        spend_usd: "subscription-based"
-        hardware: "one laptop"
-  notes: >-
-    Thomas Hibbard asked the questions, decided the direction and takes responsibility for the
-    repository. The mathematics and the code were produced by the AI agent.
-
+  - method: agent
+    models:
+    - Claude Opus 5.6
+    framework: Claude Code
+    tool_setup: Claude agents found the proofs, wrote the Lean code and wrote the texts, with Python for
+      searches.
+    cost:
+      wall_time: within one day
+      spend_usd: subscription-based
+      hardware: one laptop
+  notes: Thomas Hibbard asked the questions, decided the direction and takes responsibility for the repository.
+    The mathematics and the code were produced by AI agents.
 review:
-  status: "agent-reviewed"
+  status: agent-reviewed
   reviewers:
-    - "A separate Claude Opus 5.6 agent"
-  notes: >-
-    The agent reviewed an earlier Lean version that stated only the corollary about polarity
-    graphs, and found no error in the statement or the proof. The stronger main theorem uses the
-    same proof and has not been reviewed separately. No mathematician has reviewed this work.
-
+  - Separate Claude Opus 5.6 agents
+  notes: Round 1 reviewed an earlier version, which covered only the Hoffman–Singleton graph over fields.
+    It confirmed the statement, found the shorter proof now used for degree 7, and pointed out the earlier
+    work on characteristic 0. Round 2 reviewed the general version and found no error in the statements
+    or the Lean proof. It asked for more related work, corrections to the text, and the general form for
+    infinite graphs, which were added afterwards. No mathematician has reviewed this work.
 alignment:
-  namespace: "HoffmanSingletonPlane"
+  namespace: MoorePlane
   statements:
-    - source: "README.md, Theorem"
-      lean: "HoffmanSingletonPlane.not_realizable"
-      module: "Solution"
-      status: "proved"
-    - source: "README.md, Corollary"
-      lean: "HoffmanSingletonPlane.not_in_polarity_graph"
-      module: "Solution"
-      status: "proved"
-    - source: "README.md, Files"
-      lean: "HoffmanSingletonPlane.graph_isSRGWith"
-      module: "Solution"
-      status: "proved"
-
-acknowledgements: "Lean, Mathlib and Singular."
+  - source: README.md, Theorem, general form
+    lean: MoorePlane.diameterTwo_not_realizable
+    module: Solution
+    status: proved
+  - source: README.md, Theorem, degree at least 10
+    lean: MoorePlane.moore_not_realizable
+    module: Solution
+    status: proved
+  - source: README.md, Theorem, degree 7
+    lean: MoorePlane.hoffmanSingleton_not_realizable
+    module: Solution
+    status: proved
+  - source: README.md, Corollary, degree at least 10
+    lean: MoorePlane.moore_not_in_polarity_graph
+    module: Solution
+    status: proved
+  - source: README.md, Corollary, degree 7
+    lean: MoorePlane.hoffmanSingleton_not_in_polarity_graph
+    module: Solution
+    status: proved
+  - source: README.md, Files
+    lean: MoorePlane.hoffmanSingleton_isSRGWith
+    module: Solution
+    status: proved
+acknowledgements: Lean and Mathlib.
