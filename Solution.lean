@@ -103,7 +103,7 @@ theorem hoffmanSingleton_not_realizable (K : Type*) [DivisionRing K] :
       ∀ u v, hoffmanSingleton.Adj u v → (p u).submodule ≤ l v := by
   rintro ⟨p, l, hp, hl, h2, h⟩
   refine hoffmanSingleton_aux p l hp hl h2 fun u v a => ?_
-  have := h u v a
+  have := h u v ((hoffmanSingleton_adj u v).mpr a)
   rwa [Projectivization.submodule_eq, Submodule.span_singleton_le_iff_mem] at this
 
 /-- **Corollary.** A Moore graph of diameter 2 and degree at least 10 is not a subgraph, induced or not, of

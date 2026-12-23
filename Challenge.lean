@@ -38,13 +38,13 @@ def adj (u v : Fin 50) : Bool :=
     if b < 25 then ((b / 5) * ((a - 25) / 5) + b % 5) % 5 == a % 5
     else a / 5 == b / 5 && ((a + 2) % 5 == b % 5 || (b + 2) % 5 == a % 5)
 
-/-- The Hoffman–Singleton graph, on the vertices `0, …, 49`. -/
-def hoffmanSingleton : SimpleGraph (Fin 50) where
-  Adj u v := adj u v = true
-  symm := ⟨by decide +kernel⟩
-  loopless := ⟨by decide +kernel⟩
+/-- The Hoffman–Singleton graph, on the vertices `0, …, 49`. (`adj` is already symmetric and irreflexive, so
+`fromRel` changes nothing: it is used because it needs no proofs in the definition.) -/
+def hoffmanSingleton : SimpleGraph (Fin 50) :=
+  SimpleGraph.fromRel fun u v => adj u v = true
 
-instance : DecidableRel hoffmanSingleton.Adj := fun u v => decEq (adj u v) true
+instance : DecidableRel hoffmanSingleton.Adj := fun u v =>
+  inferInstanceAs (Decidable (u ≠ v ∧ (adj u v = true ∨ adj v u = true)))
 
 /-- **The general form, for finite or infinite graphs.** Let `G` be a nonempty graph without triangles in
 which any two different non-adjacent vertices have exactly one common neighbour, and every vertex has at
