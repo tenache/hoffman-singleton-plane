@@ -1,7 +1,7 @@
-name = "hoffman_singleton_plane"
+name = "moore_plane"
 version = "0.1.0"
 keywords = ["math", "combinatorics", "projective geometry"]
-defaultTargets = ["HoffmanSingletonPlane", "Challenge", "Solution"]
+defaultTargets = ["MoorePlane", "Challenge", "Solution"]
 
 [leanOptions]
 relaxedAutoImplicit = false
@@ -13,7 +13,7 @@ scope = "leanprover-community"
 rev = "v4.37.0-rc1"
 
 [[lean_lib]]
-name = "HoffmanSingletonPlane"
+name = "MoorePlane"
 
 [[lean_lib]]
 name = "Challenge"
