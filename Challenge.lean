@@ -46,13 +46,31 @@ def hoffmanSingleton : SimpleGraph (Fin 50) where
 
 instance : DecidableRel hoffmanSingleton.Adj := fun u v => decEq (adj u v) true
 
-/-- **Main theorem.** Let `G` be a strongly regular graph with parameters `(n, k, 0, 1)`, that is, a
+/-- **The general form, for finite or infinite graphs.** Let `G` be a nonempty graph without triangles in
+which any two different non-adjacent vertices have exactly one common neighbour, and every vertex has at
+least 10 neighbours (possibly infinitely many). Then `G` has no realization in `PG(2, K)`.
+
+Infinite graphs like this exist (see `README.md`; not proved here), so this statement has content even if
+there is no Moore graph of degree 57. -/
+theorem diameterTwo_not_realizable {V : Type*} [Nonempty V] (G : SimpleGraph V)
+    (tri : ∀ x y z, G.Adj x y → G.Adj y z → ¬ G.Adj x z)
+    (one : ∀ x y, x ≠ y → ¬ G.Adj x y → ∃! z, G.Adj x z ∧ G.Adj y z)
+    (deg : ∀ v (F : Finset V), F.card < 10 → ∃ w, G.Adj v w ∧ w ∉ F)
+    (K : Type*) [DivisionRing K] :
+    ¬ ∃ (p : V → ℙ K (Fin 3 → K)) (l : V → Submodule K (Fin 3 → K)),
+      Function.Injective p ∧ Function.Injective l ∧ (∀ v, finrank K (l v) = 2) ∧
+      ∀ u v, G.Adj u v → (p u).submodule ≤ l v := by
+  sorry
+
+/-- **Moore graphs of degree at least 10.** Let `G` be a strongly regular graph with parameters
+`(n, k, 0, 1)`, that is, a
 Moore graph of diameter 2 and degree `k`, with `k ≥ 10`. Let `K` be a division ring. There are no
 different points `p v` and different lines `l v` of `PG(2, K)`, one of each for every vertex, such that
 `p u` lies on `l v` whenever `u` and `v` are adjacent. A line is a 2-dimensional subspace of `K³`.
 
 By a theorem of Hoffman and Singleton (1960), not used or proved here, such a graph has `k = 57` and
-`n = 3250`. Whether one exists is an open problem. -/
+`n = 3250`. Whether one exists is an open problem. If none exists, this theorem holds for lack of examples,
+and `diameterTwo_not_realizable` is the one with content. -/
 theorem moore_not_realizable {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
     (G : SimpleGraph V) [DecidableRel G.Adj] {n k : ℕ} (hG : G.IsSRGWith n k 0 1) (hk : 10 ≤ k)
     (K : Type*) [DivisionRing K] :

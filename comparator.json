@@ -2,6 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "MoorePlane.diameterTwo_not_realizable",
     "MoorePlane.moore_not_realizable",
     "MoorePlane.hoffmanSingleton_isSRGWith",
     "MoorePlane.hoffmanSingleton_not_realizable",
