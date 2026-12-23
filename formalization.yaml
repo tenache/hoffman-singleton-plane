@@ -1,0 +1,123 @@
+version: "v0.4"
+
+project:
+  name: "The Hoffman–Singleton configuration is not realizable over any field"
+  description: >-
+    The neighbourhood geometry of the Hoffman–Singleton graph is a symmetric configuration of 50
+    points and 50 lines, with 7 points on every line. We prove that it has no realization in the
+    projective plane PG(2, K) for any field K: there are no 50 different points p(v) and 50
+    different lines l(v) such that p(u) lies on l(v) whenever u and v are adjacent. Extra
+    incidences are allowed. As a corollary, the Hoffman–Singleton graph is not a subgraph of any
+    polarity graph of PG(2, K). We also prove that the graph used in the statement is strongly
+    regular with parameters (50, 7, 0, 1). For the other two known Moore graphs of diameter 2, the
+    5-cycle and the Petersen graph, the same construction gives the pentagon and the Desargues
+    configuration. We do not know whether the result is new.
+  authors:
+    - "Thomas Hibbard"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Thomas Hibbard"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["51A45", "51E30", "05B25", "05E30"]
+
+sources:
+  - title: "The Hoffman–Singleton configuration is not realizable in PG(2, K) for any field K"
+    type: original-proof
+    relationship: other
+    note: >-
+      First presented here, as far as we know. The literature search was limited and is described
+      in README.md; novelty has not been established.
+  - title: "Isometric point-circle configurations on surfaces from uniform maps"
+    authors: ["Milagros Izquierdo", "Klara Stokes"]
+    id: "arXiv:1503.08711"
+    type: paper
+    relationship: background
+    note: "Describes the neighbourhood geometries of the three known Moore graphs of diameter 2."
+    author_endorsement: not-contacted
+  - title: "On a graph of Hoffman and Singleton"
+    authors: ["C. T. Benson", "N. E. Losey"]
+    id: "doi:10.1016/0095-8956(71)90015-3"
+    type: paper
+    relationship: background
+    note: >-
+      Embeds the graph in PG(2, 25) in a different sense: vertices are sets of 35 polar triangles,
+      not points.
+    author_endorsement: not-contacted
+  - title: "Orthogonal polarity graphs and Sidon sets"
+    authors: ["Michael Tait", "Craig Timmons"]
+    id: "arXiv:1403.4489"
+    type: paper
+    relationship: background
+    note: "Contains the corresponding positive result for the Petersen graph."
+    author_endorsement: not-contacted
+  - title: "A solution to the Erdős-Evans-Welsh problem"
+    authors: ["G. Conant", "J. Freitag", "D. Mubayi", "C. Terry"]
+    id: "arXiv:2612.09330"
+    type: paper
+    relationship: background
+    note: >-
+      Preprint. Proves that every finite partial plane embeds in a finite projective plane, so this
+      configuration would embed in a non-Desarguesian one.
+    author_endorsement: not-contacted
+  - title: "On Moore graphs with diameters 2 and 3"
+    authors: ["A. J. Hoffman", "R. R. Singleton"]
+    location: "IBM J. Res. Develop. 4 (1960), 497–504"
+    type: paper
+    relationship: background
+    note: "The graph and its uniqueness. The uniqueness is neither used nor proved here."
+    author_endorsement: n/a
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The three theorems of Challenge.lean are fully proved, for every field. Not covered: planes
+    that do not come from a field, and the uniqueness of the (50, 7, 0, 1) strongly regular graph.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The agent found the proof, wrote the Lean code and wrote the texts. It used Singular and
+        Python to search for the proof and for the polynomial identities, which Lean then checks.
+      cost:
+        wall_time: "within one day"
+        spend_usd: "subscription-based"
+        hardware: "one laptop"
+  notes: >-
+    Thomas Hibbard asked the questions, decided the direction and takes responsibility for the
+    repository. The mathematics and the code were produced by the AI agent.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "A separate Claude Opus 5.6 agent"
+  notes: >-
+    The agent reviewed an earlier Lean version that stated only the corollary about polarity
+    graphs, and found no error in the statement or the proof. The stronger main theorem uses the
+    same proof and has not been reviewed separately. No mathematician has reviewed this work.
+
+alignment:
+  namespace: "HoffmanSingletonPlane"
+  statements:
+    - source: "README.md, Theorem"
+      lean: "HoffmanSingletonPlane.not_realizable"
+      module: "Solution"
+      status: "proved"
+    - source: "README.md, Corollary"
+      lean: "HoffmanSingletonPlane.not_in_polarity_graph"
+      module: "Solution"
+      status: "proved"
+    - source: "README.md, Files"
+      lean: "HoffmanSingletonPlane.graph_isSRGWith"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "Lean, Mathlib and Singular."

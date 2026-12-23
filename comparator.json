@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HoffmanSingletonPlane.graph_isSRGWith",
+    "HoffmanSingletonPlane.not_realizable",
+    "HoffmanSingletonPlane.not_in_polarity_graph"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
